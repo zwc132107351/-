@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Outfit", "Noto Sans SC", system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #3d2817;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: #f7f4ed;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(123, 160, 91, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(217, 119, 6, 0.05) 0%, transparent 40%);
+  min-height: 100vh;
+}
+
+/* 复古地图纸纹理 */
+.map-paper {
+  background-color: #f5ecd9;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(61, 40, 23, 0.04) 39px, rgba(61, 40, 23, 0.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(61, 40, 23, 0.04) 39px, rgba(61, 40, 23, 0.04) 40px);
+}
+
+/* 自定义滚动条 */
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(61, 40, 23, 0.18);
+  border-radius: 3px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(61, 40, 23, 0.3);
+}
+
+/* 高德地图容器 */
+.amap-container {
+  background-color: #e8e0cc !important;
+}
+
+/* 脉冲标记动画 */
+.centroid-marker {
+  position: relative;
+}
+.centroid-marker::before,
+.centroid-marker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(217, 119, 6, 0.55);
+  animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.centroid-marker::after {
+  animation-delay: 1s;
+}
+
+/* 骨架屏 */
+.skeleton {
+  background: linear-gradient(90deg, #ebe0c4 25%, #f5ecd9 50%, #ebe0c4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
